@@ -1,0 +1,8 @@
+[Unit]
+Description=dockerclean Safe Docker Storage Cleanup
+After=docker.service
+Requires=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /usr/local/bin/dockerclean.py --auto --days 14
